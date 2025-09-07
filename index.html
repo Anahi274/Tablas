@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tablas de Multiplicar tuchii </title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1 class="title">Katto <span>Multiplica</span></h1>
+      <div class="controls-row">
+        <div class="control">
+          <label for="modo">Modo</label>
+          <select id="modo" class="select">
+            <option value="practica" selected>Práctica (escribe la respuesta)</option>
+            <option value="estudio">Estudio (da vuelta la tarjeta)</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="rango">Rango</label>
+          <select id="rango" class="select">
+            <option value="todas" selected>Todas (1–10)</option>
+            <option value="fila">Elegir tabla (ej. del 7)</option>
+          </select>
+        </div>
+        <div class="control" id="control-tabla" hidden>
+          <label for="tablaSelect">Tabla</label>
+          <select id="tablaSelect" class="select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+            <option value="9">9</option>
+            <option value="10">10</option>
+          </select>
+        </div>
+        <div class="control">
+          <button id="mezclar" class="btn ghost">Barajear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">Tarjeta</div>
+          <div class="stat-value"><span id="indice">0</span>/<span id="total">0</span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Aciertos</div>
+          <div class="stat-value" id="aciertos">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Racha</div>
+          <div class="stat-value" id="racha">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Mejor racha</div>
+          <div class="stat-value" id="mejorRacha">0</div>
+        </div>
+      </section>
+
+      <section class="card-area">
+        <div class="card" id="card" tabindex="0" aria-live="polite">
+          <div class="face front">
+            <div class="question"><span id="a">?</span> × <span id="b">?</span> =</div>
+            <div class="answer-input" id="answerInputWrap">
+              <input type="number" id="respuesta" inputmode="numeric" placeholder="¿Cuánto es?" />
+              <button id="comprobar" class="btn primary">Comprobar</button>
+            </div>
+            <div class="hint" id="hint"></div>
+          </div>
+          <div class="face back" id="backFace" aria-hidden="true">
+            <div class="result"><span id="resultado">?</span></div>
+            <div class="mini">Toca o presiona Espacio para volver</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="siguiente" class="btn">Siguiente ➜</button>
+        <button id="reiniciar" class="btn ghost">Reiniciar</button>
+      </section>
+
+      <section class="help">
+        <details>
+          <summary>¿Cómo se juega?</summary>
+          <ul>
+            <li><strong>Práctica:</strong> escribe la respuesta y presiona <kbd>Enter</kbd> o <em>Comprobar</em>. Correcto = verde, incorrecto = rojo.</li>
+            <li><strong>Estudio:</strong> toca la tarjeta o presiona <kbd>Espacio</kbd> para ver el resultado; usa <em>Siguiente</em> para avanzar.</li>
+            <li><strong>Mezclar:</strong> baraja el mazo de tarjetas al azar.</li>
+            <li>Puedes elegir practicar <em>todas</em> las tablas o una sola.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Hecho para la tuchi que aprenda ✨
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
